@@ -4,13 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little Something for Yash ❤️</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     min-height: 100vh;
@@ -24,10 +19,7 @@ body {
     padding: 25px;
 }
 
-.container {
-    width: 100%;
-    max-width: 750px;
-}
+.container { width: 100%; max-width: 750px; }
 
 h1 {
     font-size: clamp(32px, 7vw, 55px);
@@ -50,18 +42,11 @@ button {
     font-size: 17px;
     cursor: pointer;
     border-radius: 30px;
-    transition: 0.3s;
 }
 
-button:hover {
-    background: #bd6874;
-    transform: scale(1.05);
-}
+button:hover { background: #bd6874; transform: scale(1.05); }
 
-#letter {
-    display: none;
-    margin-top: 30px;
-}
+#letter { display: none; margin-top: 30px; }
 
 video {
     width: 100%;
@@ -70,18 +55,12 @@ video {
     box-shadow: 0 0 35px #000;
 }
 
-.footer {
-    margin-top: 25px;
-    font-size: 15px;
-    color: #c99b8b;
-}
+.footer { margin-top: 25px; font-size: 15px; color: #c99b8b; }
 </style>
 </head>
 
 <body>
-
 <div class="container">
-
     <h1>For You, Yash ❤️</h1>
 
     <p>
@@ -89,21 +68,15 @@ video {
         A little piece of my heart, wrapped in a letter.
     </p>
 
-    <button onclick="openLetter()">
-        Open Your Letter 💌
-    </button>
+    <button onclick="openLetter()">Open Your Letter 💌</button>
 
     <div id="letter">
         <video id="loveVideo" controls playsinline preload="metadata">
             <source src="yash_love_letter.mp4" type="video/mp4">
             Your browser does not support video playback.
         </video>
-
-        <div class="footer">
-            Made with love, just for you. ♡
-        </div>
+        <div class="footer">Made with love, just for you. ♡</div>
     </div>
-
 </div>
 
 <script>
@@ -112,17 +85,10 @@ function openLetter() {
     const video = document.getElementById("loveVideo");
 
     letter.style.display = "block";
+    video.play().catch(() => { video.controls = true; });
 
-    video.play().catch(() => {
-        video.controls = true;
-    });
-
-    letter.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+    letter.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 </script>
-
 </body>
 </html>
